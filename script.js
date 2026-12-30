@@ -102,7 +102,7 @@ class App {
 				tempChar.addEventListener('characteristicvaluechanged', (event) => {
 					const decoder = new TextDecoder('utf-8');
 					const val = decoder.decode(event.target.value);
-					this.gaugeLocalTemperature.setValue(val);
+					this.gaugeLocalTemperature.setValue(parseFloat(val));
 				});
 
 				// Gestion de la caractéristique Humidité
@@ -112,7 +112,7 @@ class App {
 				humChar.addEventListener('characteristicvaluechanged', (event) => {
 					const decoder = new TextDecoder('utf-8');
 					const val = decoder.decode(event.target.value);
-					this.gaugeLocalHumidity.setValue(val);
+					this.gaugeLocalHumidity.setValue(parseFloat(val));
 				});
 
 				// Gestion de la caractéristique Pression
@@ -122,7 +122,7 @@ class App {
 				presChar.addEventListener('characteristicvaluechanged', (event) => {
 					const decoder = new TextDecoder('utf-8');
 					const val = decoder.decode(event.target.value);
-					this.gaugeLocalLuminosity.setValue(val);
+					this.gaugeLocalLuminosity.setValue(parseFloat(val));
 				});
 
 				//
